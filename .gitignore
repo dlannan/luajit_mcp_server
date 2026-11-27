@@ -104,3 +104,7 @@ poetry.toml
 # Test models for lora adapters
 
 # Local scripts
+
+!bin/luajit.exe 
+!bin/lua51.dll
+!bin/server_luajit.dll
