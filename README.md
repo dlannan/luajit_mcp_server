@@ -27,6 +27,17 @@ The luajit_mcp_server might be better described as a mcp server gateway which al
 
 and much more...
 
+## Quick start
+
+To build the server_luajit.dll:
+- Run the build.bat file in the cpp-mcp folder
+- server_luajit.dll shall be copied to ./bin folder
+
+To run the mcp with the test entries:
+- Open a terminal in the root folder.
+- Run the prompt: ```.\bin\luajit.exe .\project\luajit_mcp_test.lua```
+- The server will start and you can use MCP server inspectors to test the tools made available.
+
 The majority of how the above is defined is in Luajit script. The Project folder is currently where testing and prototyping is happening. 
 
 Over time this shall become a tool to allow the building of exentions in my own game engine by agents.
