@@ -23,8 +23,7 @@ ffi.cdef([[
 // Server life cycle
 typedef void* MCP_Server;
 
-MCP_Server mcp_create(const char* host, int port,
-                      const char* name, const char* version);
+MCP_Server mcp_create(const char* host, int port, const char* name, const char* version);
 
 int  mcp_start(MCP_Server server);
 void mcp_stop(MCP_Server server);
@@ -34,65 +33,33 @@ int  mcp_is_running(MCP_Server server);
 // Engine information and API Registration
 int mcp_set_engine_info(MCP_Server server, const char* json);
 
-int mcp_add_apis(MCP_Server server,
-                 const char* api_type,
-                 const char* apis_json);
-
-int mcp_set_extension_constraints(MCP_Server server,
-                                  const char* json);
-
+int mcp_add_apis(MCP_Server server, const char* api_type, const char* apis_json);
+int mcp_set_extension_constraints(MCP_Server server, const char* json);
 int mcp_commit_api_snapshot(MCP_Server server);
 
 // Source integration
-int mcp_add_source(MCP_Server server,
-                   const char* name,
-                   const char* segment,
-                   const char* description,
-                   const char* source);
-
-int mcp_add_source_index(MCP_Server server,
-                         const char* json);
+int mcp_add_sources(MCP_Server server, const char* sources_json );
+int mcp_add_source(MCP_Server server, const char* name, const char* segment, const char* description, const char* source);
+int mcp_add_source_index(MCP_Server server, const char* json);
 
 // Engine process management 
-int mcp_engine_start(MCP_Server server,
-                     const char* config_json);
-
+int mcp_engine_start(MCP_Server server, const char* config_json);
 int mcp_engine_stop(MCP_Server server);
 int mcp_engine_restart(MCP_Server server);
-
 int mcp_engine_is_running(MCP_Server server);
 
 // Feedback
-int mcp_engine_get_output(MCP_Server server,
-                          char* buffer,
-                          size_t capacity);
-
-int mcp_engine_get_errors(MCP_Server server,
-                          char* buffer,
-                          size_t capacity);
-
-int mcp_engine_get_status(MCP_Server server,
-                          char* buffer,
-                          size_t capacity);
+int mcp_engine_get_output(MCP_Server server, char* buffer, size_t capacity);
+int mcp_engine_get_errors(MCP_Server server, char* buffer, size_t capacity);
+int mcp_engine_get_status(MCP_Server server, char* buffer, size_t capacity);
 
 // Snapshots 
 int mcp_begin_api_snapshot(MCP_Server server);
 
-int mcp_set_engine_info(
-    MCP_Server server,
-    const char* engine_info_json
-);
+int mcp_set_engine_info( MCP_Server server, const char* engine_info_json );
 
-int mcp_add_apis(
-    MCP_Server server,
-    const char* api_type,
-    const char* apis_json
-);
-
-int mcp_set_extension_constraints(
-    MCP_Server server,
-    const char* constraints_json
-);
+int mcp_add_apis( MCP_Server server, const char* api_type, const char* apis_json );
+int mcp_set_extension_constraints( MCP_Server server, const char* constraints_json );
 
 int mcp_commit_api_snapshot(MCP_Server server);
 void mcp_abort_api_snapshot(MCP_Server server);
