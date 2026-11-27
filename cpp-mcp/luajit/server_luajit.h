@@ -37,6 +37,15 @@ struct RegisteredTool
     std::function<mcp::json( const mcp::json&, const std::string&)> handler;
 };
 
+struct SourceEntry
+{
+    std::string path;
+    std::string category;
+    std::string description;
+    std::string language;
+    std::string source;
+};
+
 struct APISnapshot
 {
     mcp::json engine_info = mcp::json::object();
@@ -46,11 +55,14 @@ struct APISnapshot
     bool has_engine_info = false;
     bool has_extension_constraints = false;
 
+    std::map<std::string, SourceEntry> sources;
+
     void clear()
     {
         engine_info = mcp::json::object();
         extension_constraints = mcp::json::object();
         apis.clear();
+        sources.clear();
 
         has_engine_info = false;
         has_extension_constraints = false;

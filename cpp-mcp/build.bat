@@ -10,7 +10,7 @@ set OUT=.\build
 set CONFIG=%~1
 if "%CONFIG%"=="" set CONFIG=Release
 
-set BUILDDIR=.\build\examples\%CONFIG%\
+set BUILDDIR=.\build\luajit\%CONFIG%\
 if not exist "%OUT%" mkdir "%OUT%"
 
 cmake -B build

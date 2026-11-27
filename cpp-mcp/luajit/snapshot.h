@@ -22,9 +22,13 @@ MCP_API int MCP_CALL mcp_set_extension_constraints( MCP_Server server, const cha
 MCP_API int MCP_CALL mcp_commit_api_snapshot( MCP_Server server );
 MCP_API void MCP_CALL mcp_abort_api_snapshot( MCP_Server server );
 
+MCP_API int MCP_CALL mcp_add_sources( MCP_Server server, const char* sources_json );
+
 #ifdef __cplusplus
 }
 #endif
+
+void register_snapshot_api_tools(MCP_ServerImpl* impl);
 
 mcp::json list_apis( MCP_ServerImpl* impl, const mcp::json& params, const std::string&);
 mcp::json get_api( MCP_ServerImpl* impl,const mcp::json& params, const std::string&);

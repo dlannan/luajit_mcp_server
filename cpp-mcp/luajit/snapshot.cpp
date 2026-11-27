@@ -3,6 +3,54 @@
 #include "snapshot.h"
 #include "diagnostics.h"
 
+void register_snapshot_api_tools(MCP_ServerImpl* impl)
+{
+    RegisteredTool list_tool;
+    list_tool.definition = {
+        {"name", "list_apis"},
+        {"description", "Lists the API groups and their registered API names. "
+                        "Optionally filter by api_type. Does not return source text."},
+        {"inputSchema", {
+            {"type", "object"},
+            {"properties", {
+                {"api_type", {
+                    {"type", "string"},
+                    {"description", "Optional API group to list, such as engine, ffi or fsm."}
+                }}
+            }},
+            {"additionalProperties", false}
+        }}
+    };
+    list_tool.handler = [impl](const mcp::json& params, const std::string& session_id)
+    {
+        return list_apis(impl, params, session_id);
+    };
+
+    RegisteredTool get_tool;
+    get_tool.definition = {
+        {"name", "get_api"},
+        {"description", "Returns the complete registered definition for one API, "
+                        "including its source text and metadata."},
+        {"inputSchema", {
+            {"type", "object"},
+            {"properties", {
+                {"api_type", {"type", "string", "description", "API group, such as engine, ffi or fsm."}},
+                {"name", {"type", "string", "description", "Exact API name."}}
+            }},
+            {"required", mcp::json::array({"api_type", "name"})},
+            {"additionalProperties", false}
+        }}
+    };
+    get_tool.handler = [impl](const mcp::json& params, const std::string& session_id)
+    {
+        return get_api(impl, params, session_id);
+    };
+
+    std::lock_guard<std::mutex> lock(impl->tools_mutex);
+    impl->tools.emplace("list_apis", std::move(list_tool));
+    impl->tools.emplace("get_api", std::move(get_tool));
+}
+
 // -----------------------------------------------------------------------------
 // Snapshot-backed API tools
 // -----------------------------------------------------------------------------
