@@ -50,6 +50,9 @@ add_subdirectory(src)
 # Add examples
 add_subdirectory(examples)
 
+# Add luajit
+add_subdirectory(luajit)
+
 # Add test directory
 option(MCP_BUILD_TESTS "Build the tests" OFF)
 if(MCP_BUILD_TESTS)

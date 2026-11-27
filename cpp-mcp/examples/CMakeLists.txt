@@ -36,15 +36,3 @@ add_executable(${TARGET} stdio_server_example.cpp)
 target_link_libraries(${TARGET} PRIVATE mcp)
 target_include_directories(${TARGET} PRIVATE ${CMAKE_SOURCE_DIR}/include)
 
-# LuaJIT MCP DLL
-add_library(server_luajit SHARED server_luajit.cpp)
-
-target_link_libraries(server_luajit PRIVATE mcp)
-
-target_include_directories(server_luajit PRIVATE
-    ${CMAKE_SOURCE_DIR}/include
-)
-
-if(OPENSSL_FOUND)
-    target_link_libraries(server_luajit PRIVATE ${OPENSSL_LIBRARIES})
-endif()
