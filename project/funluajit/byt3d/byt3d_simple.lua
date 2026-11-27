@@ -10,6 +10,7 @@ require("byt3d/scripts/platform/setup")
 ------------------------------------------------------------------------------------------------------------
 -- Window width
 local WINwidth, WINheight, WINFullscreen = 1280, 720, 0
+local SAMPLE = arg[1]
 
 ------------------------------------------------------------------------------------------------------------
 -- Global because states need to use it themselves
@@ -20,8 +21,9 @@ gSmgr = require("scripts/platform/statemanager")
 -- Require all the states we will use for the game
 
 gSdisp 			= require("scripts/states/common/display")
-local Smain 	= require("scripts/states/application/sample01")
---local Smain 	= require("scripts/states/application/sample02")
+local Smain 	= require("scripts/states/application/"..SAMPLE)
+-- local Smain 	= require("scripts/states/application/sample01")
+-- local Smain 	= require("scripts/states/application/sample02")
 
 ------------------------------------------------------------------------------------------------------------
 

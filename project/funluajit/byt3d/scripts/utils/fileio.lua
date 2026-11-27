@@ -6,6 +6,7 @@
 --
 
 ----------------------------------------------------------------
+local ffi = require("ffi")
 
 ffi.cdef [[
 typedef struct __IO_FILE FILE;
