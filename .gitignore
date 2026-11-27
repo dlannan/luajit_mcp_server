@@ -108,3 +108,5 @@ poetry.toml
 !bin/luajit.exe 
 !bin/lua51.dll
 !bin/server_luajit.dll
+
+!cpp-mcp/build.bat
