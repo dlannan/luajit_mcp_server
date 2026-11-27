@@ -1,6 +1,6 @@
 # luajit_mcp_server
 
-A luajit based mcp server that can be used to provice mcp services to almost anything.
+A luajit based mcp server that can be used to provide mcp services to almost anything.
 
 
 # References 
@@ -58,7 +58,7 @@ This is an early prototype and it is expected to be unstable at the current time
 
 MIT License. 
 
-Copyright 2026 David Lannan
+Copyright 2026 Kakutai
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 

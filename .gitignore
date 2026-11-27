@@ -110,3 +110,5 @@ poetry.toml
 !bin/server_luajit.dll
 
 !cpp-mcp/build.bat
+
+!project/funluajit/bin/Windows/X64/*.*
