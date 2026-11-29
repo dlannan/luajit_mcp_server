@@ -34,8 +34,14 @@ void register_snapshot_api_tools(MCP_ServerImpl* impl)
         {"inputSchema", {
             {"type", "object"},
             {"properties", {
-                {"api_type", {"type", "string", "description", "API group, such as engine, ffi or fsm."}},
-                {"name", {"type", "string", "description", "Exact API name."}}
+                {"api_type", {
+                    {"type", "string"}, 
+                    {"description", "API group, such as engine, ffi or fsm."}
+                }},
+                {"name", {
+                    {"type", "string"}, 
+                    {"description", "Exact API name."}
+                }}
             }},
             {"required", mcp::json::array({"api_type", "name"})},
             {"additionalProperties", false}
